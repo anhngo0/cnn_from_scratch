@@ -2,8 +2,6 @@
 
 ## 1. Description
 
-This project implements a simple neural network library in C++ for learning and experimenting with machine learning fundamentals.
-
 ---
 
 ## 2. Project Structure
@@ -25,6 +23,7 @@ Contains header files with class and function declarations.
 * **lib_test.h**
 
   * Declares test functions used by the test programs
+---
 
 ### 2.2 `src/`
 
