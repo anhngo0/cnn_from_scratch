@@ -52,7 +52,6 @@ These scripts can be used to:
 * Plot datasets
 * Visualize decision boundaries
 * Display classification results
-* Analyze neural network training behavior
 
 ### 2.5 `json/`
 
@@ -97,8 +96,6 @@ Displays:
 * Execution time
 * CPU utilization
 * Instruction count
-* Cache statistics
-* Other performance metrics
 
 ### 4.2 Function-Level Profiling
 
