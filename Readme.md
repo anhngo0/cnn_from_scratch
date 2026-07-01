@@ -2,28 +2,91 @@
 
 ## 1. Description
 
+This project is implemented in C++ from scratch, providing fundamental components for building and training simple machine learning models without using high-level deep learning frameworks.
+
+The library includes:
+
+- Basic linear algebra structures (`MatrixXf`, `VectorXf`, `TensorXf`).
+- Neural network components including activation functions, fully connected layers, and softmax regression.
+- CNN framework with customizable layers and network architectures.
+- Image processing utilities and convolution operations.
+- LeNet-5 implementation for handwritten digit classification (MNIST dataset).
+
+OpenMP is used to parallelize convolution operations. The implemented LeNet-5 model achieves **93.48% accuracy on MNIST** with a training time of approximately **8 minutes**.
+
 ---
 
 ## 2. Project Structure
 
 ### 2.1 `include/`
 
-Contains header files with class and function declarations.
+Contains header files defining core data structures, neural network modules, and utility functions.
 
-* **lib.h**
+#### **lib.h**
 
-  * Defines fundamental data structures such as `MatrixXf`, `VectorXf` and `TensorXf`.
-  * Provides basic linear algebra operations used in machine learning tasks.
+Defines fundamental data structures:
 
-* **neuron_net.h**
+- `MatrixXf`
+- `VectorXf`
+- `TensorXf`
 
-  * Defines neural network components
-  * Includes activation functions, fully connected layers, and softmax layers (for Matrix type)
+and provides basic linear algebra operations used in machine learning tasks.
 
-* **lib_test.h**
 
-  * Declares test functions used by the test programs
----
+#### **neuron_net.h**
+
+Defines basic neural network components:
+
+- Activation functions.
+- Fully connected layers.
+- Softmax layer.
+- Forward and backward propagation.
+
+
+#### **lib_test.h**
+
+Contains declarations for test functions used to validate library components.
+
+
+#### **mapping.hpp**
+
+Provides data transformation utilities for neural network operations.
+
+Includes:
+
+- Tensor/Matrix mapping.
+- Data rearrangement.
+- `im2col()` transformation for convolution optimization.
+
+
+#### **file_ops**
+
+Provides file and image processing utilities, including image loading and preprocessing.
+
+
+#### **cnn/**
+
+Contains modules for building convolutional neural networks.
+
+##### `cnn/layers/`
+
+Implementation of CNN layers:
+
+- Convolution layer.
+- Pooling layers.
+- Activation layers.
+- Fully connected layers.
+
+Each layer supports forward propagation, backward propagation, and parameter updates.
+
+##### `cnn/net/`
+
+Defines CNN architectures and training pipelines.
+
+Currently implemented:
+
+- LeNet-5 network.
+
 
 ### 2.2 `src/`
 
@@ -109,3 +172,22 @@ Shows:
 * Performance bottlenecks
 
 ---
+### Note: LeNet-5 Performance Optimization
+
+The initial implementation of LeNet-5 achieved an accuracy of **93.48% on MNIST**, but the training process required approximately **1 hour and 30 minutes**.
+
+Several optimizations were applied to improve execution performance:
+
+1. **Direct memory indexing**
+   - Replaced frequent calls to `operator()` with direct index calculation to reduce function call overhead during intensive tensor operations.
+
+2. **Compiler optimization**
+   - Increased the optimization level to allow more aggressive compiler optimizations.
+
+3. **Memory copy optimization**
+   - Replaced manual loops with `memcpy()` for contiguous memory copy operations to improve data transfer efficiency.
+
+4. **OpenMP parallelization**
+   - Parallelized convolution operations using OpenMP to accelerate the most computationally expensive part of CNN training.
+
+After optimization, the training time was reduced from approximately **1 hour 30 minutes to around 8 minutes**, while maintaining the same accuracy of **93.48% on MNIST**.
